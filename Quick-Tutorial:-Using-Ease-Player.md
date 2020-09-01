@@ -7,14 +7,14 @@ when using an ease alone will be transformed into this when using an ease player
 
 ```kotlin
 import io.github.yeyu.easing.EaseInImpl
-import io.github.yeyu.easing.easeplayer.EasePlayer
+import io.github.yeyu.easing.easeplayer.FramefulEasePlayer
 import io.github.yeyu.easing.function.QuadraticFunction
 
 val from = 0.5
 val to = 1.4
 
 val frames = 20
-val easePlayer = EasePlayer(from, to, 20) { f: Double, t: To ->
+val easePlayer = FramefulEasePlayer(from, to, 20) { f: Double, t: To ->
     EaseInImpl(f, t, QuadraticFunction)
 }
 
@@ -29,24 +29,24 @@ easePlayer.next() // throws NoSuchElementException
 ### Use Case
 
 Ease Player is useful when calling a render method in a loop by 
-simplifying the extra calculation. 
+simplifying extra the calculation. 
 
 ```kotlin
 import io.github.yeyu.easing.EaseInImpl
-import io.github.yeyu.easing.easeplayer.EasePlayer
+import io.github.yeyu.easing.easeplayer.FramefulEasePlayer
 import io.github.yeyu.easing.function.QuadraticFunction
 
 val from = 0.5
 val to = 1.4
 
 val frames = 20
-val easePlayer = EasePlayer(from, to, 20) { f: Double, t: To ->
+val easePlayer = FramefulEasePlayer(from, to, 20) { f: Double, t: To ->
     EaseInImpl(f, t, QuadraticFunction)
 }
 
 // to be called in every render frame
 fun render() { 
     val height = easePlayer.next() // may throw exception after calling 20 times
-    DrawerInstance.drawNewHeight(height = height) // some imaginary rendering object
+    DrawerInstance.drawNewHeight(height = height) // some imaginary object
 }
 ```
