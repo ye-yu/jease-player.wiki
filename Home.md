@@ -9,7 +9,7 @@ an ease player.
 ## Importing
 Add this to your dependency
 
-For gradle
+For gradle:
 ```build.gradle
 implementation "io.github.yeyu:jeasing:0.0.1-alpha.1"
 
